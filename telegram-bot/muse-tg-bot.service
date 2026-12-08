@@ -1,0 +1,24 @@
+[Unit]
+Description=muse-tg-bot - two-way Telegram channel for the Muse agent
+Documentation=https://github.com/avkus-labs/muse-tg-bot
+After=network-online.target
+Wants=network-online.target
+# Keep retrying forever: the proxy or network may come up late after a VM restart.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Environment=HOME=/home/hatch
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/hatch/.config/muse-tg-bot/env
+# Optional: proxy settings captured by install.sh when the systemd manager lacks them.
+EnvironmentFile=-/home/hatch/.config/muse-tg-bot/proxy.env
+ExecStart=/home/hatch/.local/share/muse-tg-bot/venv/bin/muse-tg-daemon
+Restart=always
+RestartSec=10
+# 2 = configuration error, 3 = token rejected: restarting will not help, fix the env file.
+RestartPreventExitStatus=2 3
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+
+Host github-muse-office
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_github_muse-office
+  IdentitiesOnly yes
+
+Host github-muse-tg-bot
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_github_muse-tg-bot
+  IdentitiesOnly yes
+
+Host github-agent-travi
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_github_agent-travi
+  IdentitiesOnly yes

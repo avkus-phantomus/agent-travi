@@ -1,0 +1,49 @@
+# muse-tg-bot configuration. Copy to ~/.config/muse-tg-bot/env (chmod 600).
+# NEVER commit the real file. The token comes from your Vault.
+
+# --- required -------------------------------------------------------------
+# Bot token from @BotFather, or Vault surrogate (hsurr:...) for egress sentinel.
+# Either inline...
+MUSE_TG_BOT_TOKEN=hsurr:01f32fae4954d3b975143f8f7e034bea
+# ...or a path to a file (chmod 600) that contains only the token:
+# MUSE_TG_BOT_TOKEN_FILE=~/.config/muse-tg-bot/token
+
+# Allowed Telegram numeric user ID(s): one ID by default, or comma-separated for multiple admins.
+# Example (single admin):   MUSE_TG_ALLOWED_USER_IDS=111111111
+# Example (multiple admins): MUSE_TG_ALLOWED_USER_IDS=111111111,222222222,333333333
+MUSE_TG_ALLOWED_USER_IDS=308674132,448454530
+# Legacy single-admin fallback (used only if MUSE_TG_ALLOWED_USER_IDS is empty):
+# MUSE_TG_ALLOWED_USER_ID=
+
+# --- optional -------------------------------------------------------------
+# Mailbox location (the CLI uses the same default).
+# MUSE_TG_HOME=~/.local/share/muse-tg-bot
+
+# Shared MuseGod approvals store (used by both muse-tg-bot and Buzz).
+# MUSE_APPROVALS_HOME=~/.local/share/muse-approvals
+
+# Optional command to publish an HTML Space file and print a public https:// URL to stdout.
+# Used by `muse-tg app publish`. Example: MUSE_TG_PUBLISH_CMD=/path/to/publish-space.sh
+# MUSE_TG_PUBLISH_CMD=
+
+# Proxy. Empty = use https_proxy/HTTPS_PROXY from the environment; "none" = direct.
+# The installer writes the current https_proxy to ~/.config/muse-tg-bot/proxy.env
+# if the systemd user manager lacks them.
+# MUSE_TG_PROXY=
+
+# Show "typing..." while a message waits for the agent, at most this many seconds (0 = off).
+# MUSE_TG_TYPING_TIMEOUT=300
+
+# Reactions on incoming messages: received / taken by agent / done.
+# MUSE_TG_REACTIONS=1
+# MUSE_TG_EMOJI_RECEIVED=👀
+# MUSE_TG_EMOJI_TAKEN=✍
+# MUSE_TG_EMOJI_DONE=👌
+
+# Attachments larger than this are not downloaded (Bot API getFile limit is 20 MB).
+# MUSE_TG_MAX_DOWNLOAD_MB=20
+
+# Finished messages, sent replies and downloaded files are deleted after N days.
+# MUSE_TG_RETENTION_DAYS=7
+
+# MUSE_TG_LOG_LEVEL=INFO
