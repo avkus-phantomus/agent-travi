@@ -11,7 +11,7 @@ MUSE_TG_BOT_TOKEN=hsurr:01f32fae4954d3b975143f8f7e034bea
 # Allowed Telegram numeric user ID(s): one ID by default, or comma-separated for multiple admins.
 # Example (single admin):   MUSE_TG_ALLOWED_USER_IDS=111111111
 # Example (multiple admins): MUSE_TG_ALLOWED_USER_IDS=111111111,222222222,333333333
-MUSE_TG_ALLOWED_USER_IDS=308674132,448454530
+MUSE_TG_ALLOWED_USER_IDS=308674132
 # Legacy single-admin fallback (used only if MUSE_TG_ALLOWED_USER_IDS is empty):
 # MUSE_TG_ALLOWED_USER_ID=
 
